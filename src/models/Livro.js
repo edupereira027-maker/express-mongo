@@ -4,8 +4,8 @@ import mongoose from "mongoose";
 const LivroSchema = new mongoose.Schema({
     id: { type: mongoose.Schema.Types.ObjectId, auto: true },
     titulo: { type: String, required: true },
-    editora: { type: String, required: true },
-    preco: { type: Number, required: true },
+    editora: { type: String, required: false },
+    preco: { type: Number, required: false },
     paginas: { type: Number, required: false }
 }, { versionKey: false });
 
