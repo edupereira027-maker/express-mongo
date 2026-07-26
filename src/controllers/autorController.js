@@ -1,6 +1,6 @@
 // importação do modelo Autor
 // para ser chamado pelo controller
-import livro from "../models/Autor.js";
+import {autor} from "../models/Autor.js";
 
 class AutorController {
   static async listarAutores(req, res) {
@@ -18,7 +18,7 @@ class AutorController {
  static async listarAutorPorId(req, res) {
    try {
     const id = req.params.id;
-     const AutorEncontrado = await autor.find({id: id});
+     const AutorEncontrado = await autor.findById(id);
      res.status(200).json(AutorEncontrado);
    } catch (erro) {
      res
@@ -38,7 +38,7 @@ class AutorController {
   }
   static async atualizarAutor(req, res) {
    try {
-    const id = req.params._id;
+    const id = req.params.id;
      await autor.findByIdAndUpdate(id, req.body);
      console.log(req.body);
      res.status(200).json({ message: "Autor atualizado com sucesso!" });
@@ -51,7 +51,7 @@ class AutorController {
  }
  static async deletarAutor(req, res) {
    try {
-    const id = req.params._id;
+    const id = req.params.id;
      await autor.findByIdAndDelete(id);
      res.status(200).json({ message: "Autor deletado com sucesso!" });
    } catch (erro) {
