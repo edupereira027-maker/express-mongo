@@ -18,7 +18,7 @@ class LivroController {
  static async listarLivroPorId(req, res) {
    try {
     const id = req.params.id;
-     const LivroEncontrado = await livro.find({id});
+     const LivroEncontrado = await livro.find({id: id});
      res.status(200).json(LivroEncontrado);
    } catch (erro) {
      res
@@ -38,10 +38,12 @@ class LivroController {
   }
   static async atualizarLivro(req, res) {
    try {
-    const id = req.params.id;
+    const id = req.params._id;
      await livro.findByIdAndUpdate(id, req.body);
+     console.log(req.body);
      res.status(200).json({ message: "Livro atualizado com sucesso!" });
-   } catch (erro) {
+     res.status(200).json(livro);
+     } catch (erro) {
      res
        .status(500)
        .json({ message: `${erro.message} - Falha na atualização do Livro` });
@@ -49,7 +51,7 @@ class LivroController {
  }
  static async deletarLivro(req, res) {
    try {
-    const id = req.params.id;
+    const id = req.params._id;
      await livro.findByIdAndDelete(id);
      res.status(200).json({ message: "Livro deletado com sucesso!" });
    } catch (erro) {
